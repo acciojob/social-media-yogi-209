@@ -1,9 +1,32 @@
 import React, { createContext, useContext, useState } from 'react';
-import {
-  initialUsers,
-  initialPosts,
-  sampleNotifications,
-} from '../data/mockData';
+
+const initialUsers = [
+  { id: '1', name: 'Aarav Sharma' },
+  { id: '2', name: 'Diya Nair' },
+  { id: '3', name: 'Rohan Verma' },
+];
+
+const initialPosts = [
+  {
+    id: '1',
+    title: 'First GenZ Post',
+    content: 'Initial post in the feed.',
+    userId: '1',
+    reactions: {
+      thumbsUp: 0,
+      hooray: 0,
+      heart: 0,
+      rocket: 0,
+      eyes: 0,
+    },
+  },
+];
+
+const sampleNotifications = [
+  { id: 'n1', text: 'Aarav Sharma liked your post' },
+  { id: 'n2', text: 'Diya Nair commented on a post' },
+  { id: 'n3', text: 'Rohan Verma shared a new post' },
+];
 
 const AppContext = createContext(null);
 
@@ -17,7 +40,7 @@ export const AppProvider = ({ children }) => {
       id: String(Date.now()),
       title,
       content,
-      userId: userId || users[0].id,
+      userId: userId || (users[0] && users[0].id) || '1',
       reactions: {
         thumbsUp: 0,
         hooray: 0,
@@ -26,24 +49,23 @@ export const AppProvider = ({ children }) => {
         eyes: 0,
       },
     };
-    setPosts((prev) => [newPost, ...prev]);
+    setPosts((prevPosts) => [newPost, ...prevPosts]);
   };
 
   const updatePost = (postId, { title, content }) => {
-    setPosts((prev) =>
-      prev.map((post) =>
-        post.id === postId ? { ...post, title, content } : post
+    setPosts((prevPosts) =>
+      prevPosts.map((post) =>
+        String(post.id) === String(postId) ? { ...post, title, content } : post
       )
     );
   };
 
-  // Fifth reaction ("eyes") intentionally stays at 0 per spec
   const addReaction = (postId, reactionKey) => {
     if (reactionKey === 'eyes') return;
 
-    setPosts((prev) =>
-      prev.map((post) => {
-        if (post.id !== postId) return post;
+    setPosts((prevPosts) =>
+      prevPosts.map((post) => {
+        if (String(post.id) !== String(postId)) return post;
         return {
           ...post,
           reactions: {
