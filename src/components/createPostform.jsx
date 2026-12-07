@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from './Appcontext';
 
 const CreatePostForm = () => {
   const { users, addPost } = useAppContext();
@@ -22,23 +22,23 @@ const CreatePostForm = () => {
   };
 
   return (
-    <section className="create-post-section">
-      <h2>Add a New Post</h2>
+    <section className="create-post-form-wrapper">
+      <h2>Create a New Post</h2>
       <form onSubmit={handleSubmit} className="create-post-form">
         <div>
-          <label htmlFor="postTitle">Post Title:</label>
+          <label htmlFor="postTitle">Post Title</label>
           <input
             id="postTitle"
             name="postTitle"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter post title"
+            placeholder="Enter title"
           />
         </div>
 
         <div>
-          <label htmlFor="postAuthor">Author:</label>
+          <label htmlFor="postAuthor">Author</label>
           <select
             id="postAuthor"
             name="postAuthor"
@@ -54,13 +54,13 @@ const CreatePostForm = () => {
         </div>
 
         <div>
-          <label htmlFor="postContent">Content:</label>
+          <label htmlFor="postContent">Content</label>
           <textarea
             id="postContent"
             name="postContent"
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder="What's on your mind?"
+            placeholder="Write your post..."
           />
         </div>
 
