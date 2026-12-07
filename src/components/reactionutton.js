@@ -1,7 +1,7 @@
 import React from 'react';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from './Appcontext';
 
-const REACTION_CONFIG = [
+const REACTIONS = [
   { key: 'thumbsUp', label: '👍' },
   { key: 'hooray', label: '🎉' },
   { key: 'heart', label: '❤️' },
@@ -14,7 +14,7 @@ const ReactionButtons = ({ post }) => {
 
   return (
     <div className="reaction-buttons">
-      {REACTION_CONFIG.map(({ key, label }) => {
+      {REACTIONS.map(({ key, label }) => {
         const count = key === 'eyes' ? 0 : post.reactions[key] || 0;
         return (
           <button
